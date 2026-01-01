@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Person in wheelchair -->
+    <!-- Person head -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,5 m-2.5,0 a2.5,2.5 0 1,1 5,0 a2.5,2.5 0 1,1 -5,0"/>
+    <!-- Person torso -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,8.5 C10.5,8.5 9,9.5 9,11 C9,12.5 10.5,13.5 12,13.5 C13.5,13.5 15,12.5 15,11 C15,9.5 13.5,8.5 12,8.5 Z"/>
+    <!-- Wheelchair seat -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M9,13.5 L15,13.5"/>
+    <!-- Wheelchair back -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M9,13.5 L9,11.5"/>
+    <!-- Left wheel -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:pathData="M7,16 m-3.5,0 a3.5,3.5 0 1,1 7,0 a3.5,3.5 0 1,1 -7,0"/>
+    <!-- Right wheel -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:pathData="M17,16 m-3.5,0 a3.5,3.5 0 1,1 7,0 a3.5,3.5 0 1,1 -7,0"/>
+    <!-- Wheel spokes -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:pathData="M7,16 L7,12.5 M7,16 L7,19.5 M7,16 L4.5,16 M7,16 L9.5,16"/>
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:pathData="M17,16 L17,12.5 M17,16 L17,19.5 M17,16 L14.5,16 M17,16 L19.5,16"/>
+</vector>
+

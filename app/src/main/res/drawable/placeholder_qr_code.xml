@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <!-- Placeholder QR code pattern -->
+    <!-- Top-left corner squares -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M20,20h40v40H20V20z"/>
+    <path
+        android:fillColor="#000000"
+        android:pathData="M30,30h20v20H30V30z"/>
+    <!-- Top-right corner squares -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M140,20h40v40h-40V20z"/>
+    <path
+        android:fillColor="#000000"
+        android:pathData="M150,30h20v20h-20V30z"/>
+    <!-- Bottom-left corner squares -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M20,140h40v40H20V140z"/>
+    <path
+        android:fillColor="#000000"
+        android:pathData="M30,150h20v20H30V150z"/>
+    <!-- Data pattern (simplified) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M80,40h10v10H80V40zM100,40h10v10h-10V40zM120,40h10v10h-10V40z"/>
+    <path
+        android:fillColor="#000000"
+        android:pathData="M80,60h10v10H80V60zM100,60h10v10h-10V60z"/>
+    <path
+        android:fillColor="#000000"
+        android:pathData="M80,80h10v10H80V80zM100,80h10v10h-10V80zM120,80h10v10h-10V80z"/>
+    <path
+        android:fillColor="#000000"
+        android:pathData="M80,100h10v10H80V100zM100,100h10v10h-10V100z"/>
+    <path
+        android:fillColor="#000000"
+        android:pathData="M80,120h10v10H80V120zM100,120h10v10h-10V120zM120,120h10v10h-10V120z"/>
+    <path
+        android:fillColor="#000000"
+        android:pathData="M40,80h10v10H40V80zM40,100h10v10H40V100z"/>
+    <path
+        android:fillColor="#000000"
+        android:pathData="M140,80h10v10h-10V80zM140,100h10v10h-10V100z"/>
+    <path
+        android:fillColor="#000000"
+        android:pathData="M40,120h10v10H40V120zM40,140h10v10H40V140z"/>
+    <path
+        android:fillColor="#000000"
+        android:pathData="M140,120h10v10h-10V120zM140,140h10v10h-10V140z"/>
+</vector>
+
+

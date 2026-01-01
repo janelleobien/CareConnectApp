@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- CareConnect Landing Page Colors -->
+    <color name="care_orange">#FFA500</color>
+    <color name="care_blue">#0066CC</color>
+    <color name="care_teal">#008B8B</color>
+    <color name="care_green">#00AA00</color>
+    <color name="care_dark_grey">#333333</color>
+    <color name="care_light_blue_grey">#E6F0F5</color>
+    <color name="care_button_blue_dark">#0052A3</color>
+    <color name="care_button_blue_light">#0066CC</color>
+    <color name="care_semi_transparent_bg">#E6F0F5CC</color>
+    <color name="care_red">#FF4444</color>
+    <color name="care_light_grey">#F5F5F5</color>
+</resources>

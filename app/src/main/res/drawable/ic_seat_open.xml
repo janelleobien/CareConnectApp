@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Seat with open lid -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M4,6h16v2H4V6zM4,10h16v10H4V10zM6,12v6h12v-6H6z"/>
+    <!-- Open lid -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M4,6L12,2l8,4v2H4V6z"/>
+</vector>
+
+

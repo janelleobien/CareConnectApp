@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">CareConnect</string>
+    <string name="welcome_title">Welcome to CareConnect</string>
+    <string name="welcome_description">an intelligent mobility companion designed to support your safety, comfort, and independence. Through automated seat control and real-time assistance alerts, CareConnect helps you stay connected to caregivers and receive support whenever it\'s needed.</string>
+    <string name="get_started">Get Started</string>
+    <string name="already_have_account">Already have an account? Login</string>
+</resources>

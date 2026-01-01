@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Small wheelchair icon with leaf for logo -->
+    <!-- Wheelchair wheels -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/care_blue"
+        android:strokeWidth="1.5"
+        android:pathData="M6,18 m-2.5,0 a2.5,2.5 0 1,1 5,0 a2.5,2.5 0 1,1 -5,0"/>
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/care_blue"
+        android:strokeWidth="1.5"
+        android:pathData="M18,18 m-2.5,0 a2.5,2.5 0 1,1 5,0 a2.5,2.5 0 1,1 -5,0"/>
+    <!-- Wheelchair base -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/care_blue"
+        android:strokeWidth="1.5"
+        android:pathData="M6,15.5 L18,15.5"/>
+    <!-- Green leaf sprouting from top-right wheel -->
+    <path
+        android:fillColor="@color/care_green"
+        android:pathData="M18,15.5 Q20,14 21,15 Q22,16 20.5,17 Q19,18 18,17.5 Q17,17 17.5,16 Q18,15 18,15.5 Z"/>
+</vector>
+
