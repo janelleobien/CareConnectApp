@@ -11,7 +11,7 @@
         android:id="@+id/wifiDisconnectedIcon"
         android:layout_width="120dp"
         android:layout_height="120dp"
-        android:src="@drawable/ic_wifi_disconnected"
+        android:src="@drawable/nowifi"
         android:contentDescription="Wi-Fi disconnected"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -66,7 +66,8 @@
             android:text="Log out"
             android:textColor="@color/black"
             android:textSize="16sp"
-            android:background="@drawable/button_logout_modal" />
+            android:background="@drawable/button_cancel"
+            app:backgroundTint="@null" />
 
         <!-- Scan Button -->
         <Button
@@ -79,9 +80,12 @@
             android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:background="@drawable/button_scan" />
+            android:background="@drawable/button_scan"
+            app:backgroundTint="@null" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+
+
 
 

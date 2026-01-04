@@ -30,6 +30,27 @@
         <activity
             android:name=".PatientDashboardActivity"
             android:exported="false" />
+        <activity
+            android:name=".PatientProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CaregiverLoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CaregiverDashboardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CaregiverProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CaregiverNotificationsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CaregiverSignupActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CaregiverActivityHistoryActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

@@ -33,87 +33,91 @@
             app:layout_constraintBottom_toBottomOf="parent" />
 
         <!-- CareConnect Logo - Centered -->
-        <LinearLayout
-            android:id="@+id/logoContainer"
+        <ImageView
+            android:id="@+id/logoImage"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
+            android:layout_height="200dp"
+            android:src="@drawable/logo"
+            android:adjustViewBounds="true"
+            android:contentDescription="CareConnect Logo"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Care"
-                android:textColor="@color/care_orange"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Connect"
-                android:textColor="@color/care_blue"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+            app:layout_constraintBottom_toBottomOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!-- Login As Caregiver Button -->
-    <Button
+    <LinearLayout
         android:id="@+id/caregiverButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/button_caregiver"
+        android:paddingTop="24dp"
+        android:paddingBottom="24dp"
         android:layout_marginStart="32dp"
         android:layout_marginEnd="32dp"
-        android:layout_marginTop="64dp"
-        android:layout_marginBottom="24dp"
-        android:minHeight="200dp"
-        android:background="@drawable/button_caregiver"
-        android:text="Login As Caregiver"
-        android:textColor="@color/white"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:drawableTop="@drawable/ic_caregiver"
-        android:drawablePadding="20dp"
-        android:gravity="center"
-        android:paddingTop="40dp"
-        android:paddingBottom="40dp"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginBottom="16dp"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintTop_toBottomOf="@+id/header"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:src="@drawable/caregiver"
+            android:layout_marginBottom="16dp"
+            android:contentDescription="Caregiver Icon"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Login As Caregiver"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"/>
+    </LinearLayout>
 
     <!-- Login As Patient Button -->
-    <Button
+    <LinearLayout
         android:id="@+id/patientButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/button_patient"
+        android:paddingTop="24dp"
+        android:paddingBottom="24dp"
         android:layout_marginStart="32dp"
         android:layout_marginEnd="32dp"
-        android:layout_marginTop="24dp"
-        android:layout_marginBottom="48dp"
-        android:minHeight="200dp"
-        android:background="@drawable/button_patient"
-        android:text="Login As Patient"
-        android:textColor="@color/white"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:drawableTop="@drawable/ic_patient"
-        android:drawablePadding="20dp"
-        android:gravity="center"
-        android:paddingTop="40dp"
-        android:paddingBottom="40dp"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="32dp"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintTop_toBottomOf="@+id/caregiverButton"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:src="@drawable/patient"
+            android:layout_marginBottom="16dp"
+            android:contentDescription="Patient Icon"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Login As Patient"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"/>
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
 

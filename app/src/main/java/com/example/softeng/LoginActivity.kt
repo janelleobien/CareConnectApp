@@ -8,6 +8,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
 class LoginActivity : AppCompatActivity() {
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(TextScaleUtils.applyTextScale(newBase))
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -21,16 +24,20 @@ class LoginActivity : AppCompatActivity() {
 
         // Back button functionality
         findViewById<android.widget.ImageView>(R.id.backButton).setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            startActivity(intent)
             finish()
         }
 
         // Caregiver button click
-        findViewById<android.widget.Button>(R.id.caregiverButton).setOnClickListener {
-            // TODO: Navigate to caregiver login screen
+        findViewById<android.view.View>(R.id.caregiverButton).setOnClickListener {
+            val intent = Intent(this, CaregiverLoginActivity::class.java)
+            startActivity(intent)
         }
 
         // Patient button click
-        findViewById<android.widget.Button>(R.id.patientButton).setOnClickListener {
+        findViewById<android.view.View>(R.id.patientButton).setOnClickListener {
             val intent = Intent(this, PatientLoginActivity::class.java)
             startActivity(intent)
         }

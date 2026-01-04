@@ -8,59 +8,44 @@
     android:background="@color/white"
     tools:context=".PatientLoginActivity">
 
-    <!-- Top Section - Logo (30% height) -->
-    <LinearLayout
-        android:id="@+id/logoSection"
+    <!-- Header with Back Button and Logo -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/header"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:orientation="vertical"
-        android:gravity="center"
+        android:layout_height="wrap_content"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@+id/loginCard"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHeight_percent="0.3">
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- CareConnect Logo with wheelchair icon -->
-        <LinearLayout
+        <!-- Back Arrow -->
+        <ImageView
+            android:id="@+id/backButton"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="16dp"
+            android:src="@drawable/ic_back_arrow"
+            android:contentDescription="Back"
+            android:tint="#9E9E9E"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- CareConnect Logo - Centered -->
+        <ImageView
+            android:id="@+id/logoImage"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:layout_height="200dp"
+            android:src="@drawable/logo"
+            android:adjustViewBounds="true"
+            android:contentDescription="CareConnect Logo"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Care"
-                android:textColor="@color/care_orange"
-                android:textSize="28sp"
-                android:textStyle="bold" />
-
-            <RelativeLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-                <TextView
-                    android:id="@+id/connectText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Connect"
-                    android:textColor="@color/care_blue"
-                    android:textSize="28sp"
-                    android:textStyle="bold" />
-                <!-- Wheelchair icon overlay on the C -->
-                <ImageView
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_alignTop="@id/connectText"
-                    android:layout_alignStart="@id/connectText"
-                    android:layout_marginStart="2dp"
-                    android:layout_marginTop="2dp"
-                    android:src="@drawable/ic_wheelchair_logo"
-                    android:contentDescription="Wheelchair icon" />
-            </RelativeLayout>
-        </LinearLayout>
-
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!-- Bottom Section - Login Card (70% height) -->
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -104,7 +89,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Log in to access your caregiver dashboard"
+                    android:text="Log in to access your patient dashboard"
                     android:textColor="@color/white"
                     android:textSize="14sp"
                     android:layout_gravity="center"
@@ -151,7 +136,8 @@
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:hint="name@example.com"
-                        android:textColorHint="#9E9E9E"
+                        android:textColorHint="@color/care_dark_grey"
+                        android:textColor="@color/black"
                         android:textSize="16sp"
                         android:inputType="textEmailAddress"
                         android:background="@android:color/transparent"
@@ -196,7 +182,8 @@
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:hint="Enter your password"
-                        android:textColorHint="#9E9E9E"
+                        android:textColorHint="@color/care_dark_grey"
+                        android:textColor="@color/black"
                         android:textSize="16sp"
                         android:inputType="textPassword"
                         android:background="@android:color/transparent"
@@ -258,12 +245,13 @@
                     android:id="@+id/loginButton"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
-                    android:text="Log In"
+                    android:text="LOGIN"
                     android:textColor="@color/white"
                     android:textSize="18sp"
                     android:textStyle="bold"
-                    android:background="@drawable/button_get_started"
-                    android:drawableEnd="@drawable/ic_arrow_right"
+                    android:background="@drawable/button_save_green"
+                    app:backgroundTint="@null"
+
                     android:drawablePadding="8dp"
                     android:gravity="center"
                     android:layout_marginBottom="24dp" />
@@ -287,7 +275,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Sign up"
-                        android:textColor="@color/care_blue"
+                        android:textColor="@color/care_green"
                         android:textSize="14sp"
                         android:clickable="true"
                         android:focusable="true" />
@@ -300,4 +288,3 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-

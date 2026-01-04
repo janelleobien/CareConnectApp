@@ -12,6 +12,11 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
 class PatientDashboardActivity : AppCompatActivity() {
+
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(TextScaleUtils.applyTextScale(newBase))
+    }
+
     private var isSeatOpen = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,6 +36,13 @@ class PatientDashboardActivity : AppCompatActivity() {
         val requestAssistanceButton = findViewById<Button>(R.id.requestAssistanceButton)
         val qrCodeOption = findViewById<View>(R.id.qrCodeOption)
         val logoutOption = findViewById<View>(R.id.logoutOption)
+        val cButton = findViewById<Button>(R.id.cButton)
+
+        // C Button - Navigate to profile
+        cButton.setOnClickListener {
+            val intent = Intent(this, PatientProfileActivity::class.java)
+            startActivity(intent)
+        }
 
         // Toggle hamburger menu
         menuButton.setOnClickListener {
@@ -79,7 +91,8 @@ class PatientDashboardActivity : AppCompatActivity() {
 
         // Request Assistance Button
         requestAssistanceButton.setOnClickListener {
-            // TODO: Implement request assistance functionality
+            // Show request sent alert
+            android.widget.Toast.makeText(this, "Request sent.", android.widget.Toast.LENGTH_SHORT).show()
         }
 
         // QR Code Option
@@ -92,6 +105,11 @@ class PatientDashboardActivity : AppCompatActivity() {
         logoutOption.setOnClickListener {
             menuDropdown.visibility = View.GONE
             showLogoutDialog()
+        }
+
+        // Disconnect Icon
+        findViewById<android.widget.ImageView>(R.id.brokenChainIcon).setOnClickListener {
+            showDisconnectDialog()
         }
 
         // Show not connected modal immediately after login
@@ -200,7 +218,11 @@ class PatientDashboardActivity : AppCompatActivity() {
                 wheelchairScanButton.text = "Connected"
                 wheelchairScanButton.isEnabled = false
                 wheelchairScanButton.background = getDrawable(R.drawable.button_connected)
-                // Change icon to connected (you can create a connected icon later)
+                wheelchairWifiIcon.setImageResource(R.drawable.wifi)
+                
+                if (wheelchairConnected && patientConnected) {
+                    dialog.dismiss()
+                }
             }
         }
 
@@ -213,21 +235,35 @@ class PatientDashboardActivity : AppCompatActivity() {
                 patientScanButton.text = "Connected"
                 patientScanButton.isEnabled = false
                 patientScanButton.background = getDrawable(R.drawable.button_connected)
-                // Change icon to connected (you can create a connected icon later)
-            }
-        }
+                patientWifiIcon.setImageResource(R.drawable.wifi)
 
-        // Done button
-        dialogView.findViewById<Button>(R.id.doneScanButton).setOnClickListener {
-            dialog.dismiss()
-            // If both are connected, user can proceed to use dashboard
-            // Otherwise, show not connected dialog again
-            if (!wheelchairConnected || !patientConnected) {
-                showNotConnectedDialog()
+                if (wheelchairConnected && patientConnected) {
+                    dialog.dismiss()
+                }
             }
         }
 
         dialog.show()
     }
-}
 
+    private fun showDisconnectDialog() {
+        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_disconnect, null)
+        val dialog = AlertDialog.Builder(this)
+            .setView(dialogView)
+            .setCancelable(true)
+            .create()
+
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        
+        dialogView.findViewById<Button>(R.id.cancelButton).setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialogView.findViewById<Button>(R.id.confirmDisconnectButton).setOnClickListener {
+            dialog.dismiss()
+            showNotConnectedDialog()
+        }
+
+        dialog.show()
+    }
+}
