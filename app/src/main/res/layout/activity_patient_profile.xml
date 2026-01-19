@@ -135,7 +135,7 @@
                     android:id="@+id/avatarInitials"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text=":D"
+                    android:text="S\nJ"
                     android:textColor="@color/white"
                     android:textSize="24sp"
                     android:textStyle="bold"

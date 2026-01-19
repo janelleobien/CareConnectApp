@@ -12,9 +12,11 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.progressindicator.CircularProgressIndicator
-import android.content.res.Resources
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 
 class CaregiverDashboardActivity : AppCompatActivity() {
+    private var patientConnected = false
+
     override fun attachBaseContext(newBase: android.content.Context) {
         super.attachBaseContext(TextScaleUtils.applyTextScale(newBase))
     }
@@ -120,7 +122,15 @@ class CaregiverDashboardActivity : AppCompatActivity() {
         val patientScanButton = dialogView.findViewById<Button>(R.id.patientScanButton)
         val patientText = dialogView.findViewById<TextView>(R.id.patientText)
         val patientWifiIcon = dialogView.findViewById<ImageView>(R.id.patientWifiIcon)
-        var patientConnected = false
+
+        if (patientConnected) {
+            patientText.text = "Connected successfully"
+            patientText.setTextColor(getColor(R.color.care_green))
+            patientScanButton.text = "Connected"
+            patientScanButton.isEnabled = false
+            patientScanButton.background = getDrawable(R.drawable.button_connected)
+            patientWifiIcon.setImageResource(R.drawable.wifi)
+        }
 
         // Back button
         dialogView.findViewById<android.view.View>(R.id.backButton).setOnClickListener {
@@ -130,14 +140,24 @@ class CaregiverDashboardActivity : AppCompatActivity() {
         // Patient scan button
         patientScanButton.setOnClickListener {
             if (!patientConnected) {
-                patientConnected = true
-                patientText.text = "Connected successfully"
-                patientText.setTextColor(getColor(R.color.care_green))
-                patientScanButton.text = "Connected"
-                patientScanButton.isEnabled = false
-                patientScanButton.background = getDrawable(R.drawable.button_connected)
-                patientWifiIcon.setImageResource(R.drawable.wifi)
                 dialog.dismiss()
+                val scanner = GmsBarcodeScanning.getClient(this)
+                scanner.startScan()
+                    .addOnSuccessListener { barcode ->
+                        val rawValue = barcode.rawValue
+                        patientConnected = true
+                        android.widget.Toast.makeText(this, "Connected: " + rawValue, android.widget.Toast.LENGTH_LONG).show()
+                        showScanDialog()
+                    }
+                    .addOnCanceledListener {
+                        // Task canceled
+                        showScanDialog()
+                    }
+                    .addOnFailureListener { e ->
+                        // Task failed
+                        android.widget.Toast.makeText(this, "Scan failed: " + e.message, android.widget.Toast.LENGTH_SHORT).show()
+                        showScanDialog()
+                    }
             }
         }
 

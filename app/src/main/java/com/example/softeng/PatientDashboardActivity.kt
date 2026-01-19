@@ -10,8 +10,18 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.MultiFormatWriter
+import com.google.zxing.common.BitMatrix
+import android.graphics.Bitmap
+import android.graphics.Color
 
 class PatientDashboardActivity : AppCompatActivity() {
+
+    private var wheelchairConnected = false
+    private var patientConnected = false // This tracks if "Caregiver" is connected
+    private var scanTarget = "" // "wheelchair" or "patient"
 
     override fun attachBaseContext(newBase: android.content.Context) {
         super.attachBaseContext(TextScaleUtils.applyTextScale(newBase))
@@ -98,7 +108,9 @@ class PatientDashboardActivity : AppCompatActivity() {
         // QR Code Option
         qrCodeOption.setOnClickListener {
             menuDropdown.visibility = View.GONE
-            showQRCodeDialog()
+            val qrContent = "CONNECT:PATIENT_001"
+            val qrBitmap = generateQRCode(qrContent)
+            showQRCodeDialog(qrBitmap)
         }
 
         // Logout Option
@@ -107,16 +119,11 @@ class PatientDashboardActivity : AppCompatActivity() {
             showLogoutDialog()
         }
 
-        // Disconnect Icon
-        findViewById<android.widget.ImageView>(R.id.brokenChainIcon).setOnClickListener {
-            showDisconnectDialog()
-        }
-
         // Show not connected modal immediately after login
         showNotConnectedDialog()
     }
 
-    private fun showQRCodeDialog() {
+    private fun showQRCodeDialog(qrBitmap: Bitmap? = null) {
         val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_qr_code, null)
         val dialog = AlertDialog.Builder(this)
             .setView(dialogView)
@@ -125,8 +132,13 @@ class PatientDashboardActivity : AppCompatActivity() {
 
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
         
-        dialogView.findViewById<Button>(R.id.doneButton).setOnClickListener {
-            dialog.dismiss()
+        if (qrBitmap != null) {
+             dialogView.findViewById<android.widget.ImageView>(R.id.qrCodeImage).setImageBitmap(qrBitmap)
+        }
+        
+        // Reopen Scan Dialog on dismiss (e.g. back button or touch outside)
+        dialog.setOnDismissListener {
+            showScanDialog()
         }
 
         dialog.show()
@@ -183,6 +195,25 @@ class PatientDashboardActivity : AppCompatActivity() {
         dialog.show()
     }
 
+    private fun generateQRCode(content: String): Bitmap? {
+        try {
+            val writer = MultiFormatWriter()
+            val bitMatrix: BitMatrix = writer.encode(content, BarcodeFormat.QR_CODE, 512, 512)
+            val width = bitMatrix.width
+            val height = bitMatrix.height
+            val bmp = Bitmap.createBitmap(width, height, Bitmap.Config.RGB_565)
+            for (x in 0 until width) {
+                for (y in 0 until height) {
+                    bmp.setPixel(x, y, if (bitMatrix[x, y]) Color.BLACK else Color.WHITE)
+                }
+            }
+            return bmp
+        } catch (e: Exception) {
+            e.printStackTrace()
+            return null
+        }
+    }
+
     private fun showScanDialog() {
         val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_scan, null)
         val dialog = AlertDialog.Builder(this)
@@ -193,52 +224,76 @@ class PatientDashboardActivity : AppCompatActivity() {
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
         val wheelchairScanButton = dialogView.findViewById<Button>(R.id.wheelchairScanButton)
-        val patientScanButton = dialogView.findViewById<Button>(R.id.patientScanButton)
+        val patientScanButton = dialogView.findViewById<Button>(R.id.patientScanButton) // Now "Generate QR" button
         val wheelchairText = dialogView.findViewById<android.widget.TextView>(R.id.wheelchairText)
-        val patientText = dialogView.findViewById<android.widget.TextView>(R.id.patientText)
+        val patientText = dialogView.findViewById<android.widget.TextView>(R.id.patientText) // Now "Caregiver"
         val wheelchairWifiIcon = dialogView.findViewById<android.widget.ImageView>(R.id.wheelchairWifiIcon)
-        val patientWifiIcon = dialogView.findViewById<android.widget.ImageView>(R.id.patientWifiIcon)
+        val patientWifiIcon = dialogView.findViewById<android.widget.ImageView>(R.id.patientWifiIcon) // Used for QR code display
 
-        var wheelchairConnected = false
-        var patientConnected = false
+        // Update UI based on current state
+        if (wheelchairConnected) {
+            wheelchairText.text = "Connected successfully"
+            wheelchairText.setTextColor(getColor(R.color.care_green))
+            wheelchairScanButton.text = "Connected"
+            wheelchairScanButton.isEnabled = false
+            wheelchairScanButton.background = getDrawable(R.drawable.button_connected)
+            wheelchairWifiIcon.setImageResource(R.drawable.wifi)
+        }
+
+        if (patientConnected) {
+            patientText.text = "Caregiver Connected"
+            patientText.setTextColor(getColor(R.color.care_green))
+            patientScanButton.text = "Connected"
+            patientScanButton.isEnabled = false
+            patientScanButton.background = getDrawable(R.drawable.button_connected)
+            patientWifiIcon.setImageResource(R.drawable.wifi)
+        }
+
+        // Check if both connected to dismiss (optional, maybe user wants to see success state)
+        if (wheelchairConnected && patientConnected) {
+             // Maybe delay dismissal or just let user dismiss?
+        }
 
         // Back button
         dialogView.findViewById<android.widget.ImageButton>(R.id.backButton).setOnClickListener {
             dialog.dismiss()
-            // Show not connected dialog again
-            showNotConnectedDialog()
+            if (!wheelchairConnected || !patientConnected) {
+                 // Show not connected dialog again if not fully connected? 
+                 // The original logic was: back button shows not connected dialog.
+                 showNotConnectedDialog()
+            }
         }
 
         // Wheelchair scan button
         wheelchairScanButton.setOnClickListener {
             if (!wheelchairConnected) {
-                wheelchairConnected = true
-                wheelchairText.text = "Connected successfully"
-                wheelchairText.setTextColor(getColor(R.color.care_green))
-                wheelchairScanButton.text = "Connected"
-                wheelchairScanButton.isEnabled = false
-                wheelchairScanButton.background = getDrawable(R.drawable.button_connected)
-                wheelchairWifiIcon.setImageResource(R.drawable.wifi)
-                
-                if (wheelchairConnected && patientConnected) {
-                    dialog.dismiss()
-                }
+                dialog.dismiss()
+                val scanner = GmsBarcodeScanning.getClient(this)
+                scanner.startScan()
+                    .addOnSuccessListener { barcode ->
+                        wheelchairConnected = true
+                        android.widget.Toast.makeText(this, "Wheelchair Connected", android.widget.Toast.LENGTH_SHORT).show()
+                        showScanDialog()
+                    }
+                    .addOnCanceledListener {
+                         showScanDialog()
+                    }
+                    .addOnFailureListener {
+                         showScanDialog()
+                    }
             }
         }
 
-        // Patient scan button
+        // Patient Scan Button -> Generate QR Code
         patientScanButton.setOnClickListener {
             if (!patientConnected) {
-                patientConnected = true
-                patientText.text = "Connected successfully"
-                patientText.setTextColor(getColor(R.color.care_green))
-                patientScanButton.text = "Connected"
-                patientScanButton.isEnabled = false
-                patientScanButton.background = getDrawable(R.drawable.button_connected)
-                patientWifiIcon.setImageResource(R.drawable.wifi)
-
-                if (wheelchairConnected && patientConnected) {
-                    dialog.dismiss()
+                // Generate QR Code
+                val qrContent = "CONNECT:PATIENT_001" 
+                val qrBitmap = generateQRCode(qrContent)
+                
+                if (qrBitmap != null) {
+                    dialog.dismiss() // Dismiss scan dialog
+                    showQRCodeDialog(qrBitmap) // Show QR modal
                 }
             }
         }

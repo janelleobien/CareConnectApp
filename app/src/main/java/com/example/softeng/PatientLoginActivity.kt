@@ -39,7 +39,7 @@ class PatientLoginActivity : AppCompatActivity() {
                 val password = passwordEditText.text.toString()
 
                 if (email.isNotEmpty() && !email.matches(Regex("^[A-Za-z0-9._%+-]+@(gmail\\.com|yahoo\\.com|outlook\\.com)$"))) {
-                    emailEditText.error = "Email must be gmail.com, yahoo.com, or outlook.com"
+                    emailEditText.error = "Email must be valid."
                 } else {
                      // Clear error
                 }

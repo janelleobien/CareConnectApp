@@ -196,7 +196,7 @@ class CaregiverProfileActivity : AppCompatActivity() {
                 val password = passwordInput.text.toString()
 
                 if (email.isNotEmpty() && !email.matches(Regex("^[A-Za-z0-9._%+-]+@(gmail\\.com|yahoo\\.com|outlook\\.com)$"))) {
-                    newEmailInput.error = "Email must be gmail.com, yahoo.com, or outlook.com"
+                    newEmailInput.error = "Email must be valid."
                 }
 
                 if (password.isNotEmpty() && password != "Password123!") {
@@ -259,8 +259,8 @@ class CaregiverProfileActivity : AppCompatActivity() {
                 val phone = newPhoneInput.text.toString().trim()
                 val password = passwordInput.text.toString()
 
-                if (phone.isNotEmpty() && phone.length < 10) {
-                    newPhoneInput.error = "Phone number must be at least 10 digits"
+                if (phone.isNotEmpty() && phone.length < 11) {
+                    newPhoneInput.error = "Phone number must be 11 digits."
                 }
 
                 if (password.isNotEmpty() && password != "Password123!") {
@@ -330,11 +330,11 @@ class CaregiverProfileActivity : AppCompatActivity() {
 
                 val passwordPattern = Regex("^(?=.*[0-9])(?=.*[A-Z])(?=.*[!@#\\$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>\\/?]).{8,}$")
                 if (newPassword.isNotEmpty() && !newPassword.matches(passwordPattern)) {
-                    newPasswordInput.error = "Password must be 8+ chars, with 1 Upper, 1 Number, 1 Special"
+                    newPasswordInput.error = "Password must be 8+ chars, with 1 Upper, 1 Number, 1 Special."
                 }
 
                 if (confirmPassword.isNotEmpty() && confirmPassword != newPassword) {
-                    confirmPasswordInput.error = "Passwords do not match"
+                    confirmPasswordInput.error = "Passwords do not match."
                 } else {
                      // Clear
                 }

@@ -140,14 +140,14 @@ class CaregiverSignupActivity : AppCompatActivity() {
         }
 
         if (email.isNotEmpty() && !email.matches(Regex("^[A-Za-z0-9._%+-]+@(gmail\\.com|yahoo\\.com|outlook\\.com)$"))) {
-            emailInput.error = "Email must be gmail.com, yahoo.com, or outlook.com"
+            emailInput.error = "Email must be valid."
             isValid = false
         } else {
             emailInput.error = null
         }
 
-        if (phone.isNotEmpty() && phone.length < 10) {
-            phoneInput.error = "Phone number must be at least 10 digits"
+        if (phone.isNotEmpty() && phone.length < 11) {
+            phoneInput.error = "Phone number must be 11 digits."
             isValid = false
         } else {
             phoneInput.error = null
@@ -156,14 +156,14 @@ class CaregiverSignupActivity : AppCompatActivity() {
         // Password: 8 Characters, 1 Uppercase, 1 Number, and 1 Special character
         val passwordPattern = Regex("^(?=.*[0-9])(?=.*[A-Z])(?=.*[!@#\\$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>\\/?]).{8,}$")
         if (password.isNotEmpty() && !password.matches(passwordPattern)) {
-            passwordInput.error = "Password must be 8+ chars, with 1 Upper, 1 Number, 1 Special"
+            passwordInput.error = "Password must be 8+ chars, with 1 Upper, 1 Number, 1 Special."
             isValid = false
         } else {
             passwordInput.error = null
         }
 
         if (confirmPassword.isNotEmpty() && confirmPassword != password) {
-            confirmPasswordInput.error = "Passwords do not match"
+            confirmPasswordInput.error = "Passwords do not match."
             isValid = false
         } else {
             confirmPasswordInput.error = null
@@ -229,7 +229,7 @@ class CaregiverSignupActivity : AppCompatActivity() {
 
         signUpButton.setOnClickListener {
             if (signUpButton.isEnabled) {
-                 Toast.makeText(this, "Account Created Successfully", Toast.LENGTH_SHORT).show()
+                 Toast.makeText(this, "Account Created Successfully.", Toast.LENGTH_SHORT).show()
                 // Simulate successful signup -> Go to Dashboard
                 val intent = Intent(this, CaregiverDashboardActivity::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
