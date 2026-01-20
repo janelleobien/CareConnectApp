@@ -17,15 +17,11 @@ import com.google.zxing.common.BitMatrix
 import android.graphics.Bitmap
 import android.graphics.Color
 
-class PatientDashboardActivity : AppCompatActivity() {
+class PatientDashboardActivity : BaseActivity() {
 
     private var wheelchairConnected = false
     private var patientConnected = false // This tracks if "Caregiver" is connected
     private var scanTarget = "" // "wheelchair" or "patient"
-
-    override fun attachBaseContext(newBase: android.content.Context) {
-        super.attachBaseContext(TextScaleUtils.applyTextScale(newBase))
-    }
 
     private var isSeatOpen = true
 

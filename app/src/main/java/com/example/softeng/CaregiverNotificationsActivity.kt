@@ -21,10 +21,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
-class CaregiverNotificationsActivity : AppCompatActivity() {
-    override fun attachBaseContext(newBase: android.content.Context) {
-        super.attachBaseContext(TextScaleUtils.applyTextScale(newBase))
-    }
+class CaregiverNotificationsActivity : BaseActivity() {
     private lateinit var recyclerView: RecyclerView
     private lateinit var adapter: ActivityHistoryAdapter
     private lateinit var searchInput: EditText

@@ -13,9 +13,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
 class CaregiverLoginActivity : AppCompatActivity() {
-    override fun attachBaseContext(newBase: android.content.Context) {
-        super.attachBaseContext(TextScaleUtils.applyTextScale(newBase))
-    }
     private var isPasswordVisible = false
 
     override fun onCreate(savedInstanceState: Bundle?) {

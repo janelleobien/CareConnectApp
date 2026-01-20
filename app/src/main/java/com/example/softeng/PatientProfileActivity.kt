@@ -20,7 +20,7 @@ import androidx.core.view.WindowInsetsCompat
 import android.net.Uri
 import androidx.activity.result.contract.ActivityResultContracts
 
-class PatientProfileActivity : AppCompatActivity() {
+class PatientProfileActivity : BaseActivity() {
 
     private lateinit var profileImage: ImageView
     private lateinit var avatarInitials: TextView
@@ -31,10 +31,6 @@ class PatientProfileActivity : AppCompatActivity() {
             profileImage.visibility = View.VISIBLE
             avatarInitials.visibility = View.GONE
         }
-    }
-
-    override fun attachBaseContext(newBase: android.content.Context) {
-        super.attachBaseContext(TextScaleUtils.applyTextScale(newBase))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -101,11 +97,6 @@ class PatientProfileActivity : AppCompatActivity() {
             showLogoutDialog()
         }
 
-        // Email card click
-        findViewById<androidx.constraintlayout.widget.ConstraintLayout>(R.id.emailCard).setOnClickListener {
-            showEditEmailDialog()
-        }
-
         // Text Size Slider Logic
         val textSizeSlider = findViewById<android.widget.SeekBar>(R.id.textSizeSlider)
         val textSizePreview = findViewById<TextView>(R.id.textSizePreview)
@@ -147,69 +138,6 @@ class PatientProfileActivity : AppCompatActivity() {
         }
     }
 
-    private fun showEditEmailDialog() {
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_edit_email, null)
-        val dialog = AlertDialog.Builder(this)
-            .setView(dialogView)
-            .setCancelable(true)
-            .create()
-
-        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-
-        val emailText = findViewById<TextView>(R.id.emailText)
-        val newEmailInput = dialogView.findViewById<EditText>(R.id.newEmailInput)
-        val passwordInput = dialogView.findViewById<EditText>(R.id.passwordInput)
-        val eyeIcon = dialogView.findViewById<ImageView>(R.id.eyeIcon)
-        var isPasswordVisible = false
-
-        val watcher = object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                val email = newEmailInput.text.toString().trim()
-                val password = passwordInput.text.toString()
-
-                if (email.isNotEmpty() && !email.matches(Regex("^[A-Za-z0-9._%+-]+@(gmail\\.com|yahoo\\.com|outlook\\.com)$"))) {
-                    newEmailInput.error = "Email must be valid."
-                }
-
-                if (password.isNotEmpty() && password != "Password123!") {
-                    passwordInput.error = "Incorrect password."
-                } else {
-                    passwordInput.error = null
-                }
-            }
-            override fun afterTextChanged(s: Editable?) {}
-        }
-        newEmailInput.addTextChangedListener(watcher)
-        passwordInput.addTextChangedListener(watcher)
-
-        // Toggle password visibility
-        eyeIcon.setOnClickListener {
-            isPasswordVisible = !isPasswordVisible
-            if (isPasswordVisible) {
-                passwordInput.inputType = InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-                eyeIcon.setImageResource(R.drawable.ic_eye_off)
-            } else {
-                passwordInput.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-                eyeIcon.setImageResource(R.drawable.ic_eye)
-            }
-            passwordInput.setSelection(passwordInput.text.length)
-        }
-
-        dialogView.findViewById<android.widget.Button>(R.id.cancelButton).setOnClickListener {
-            dialog.dismiss()
-        }
-
-        dialogView.findViewById<android.widget.Button>(R.id.saveButton).setOnClickListener {
-            val newEmail = newEmailInput.text.toString()
-            if (newEmail.isNotEmpty()) {
-                emailText.text = newEmail
-            }
-            dialog.dismiss()
-        }
-
-        dialog.show()
-    }
 
     private fun showEditPhoneDialog() {
         val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_edit_phone, null)

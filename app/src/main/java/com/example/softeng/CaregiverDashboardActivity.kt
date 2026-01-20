@@ -14,12 +14,8 @@ import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.progressindicator.CircularProgressIndicator
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 
-class CaregiverDashboardActivity : AppCompatActivity() {
+class CaregiverDashboardActivity : BaseActivity() {
     private var patientConnected = false
-
-    override fun attachBaseContext(newBase: android.content.Context) {
-        super.attachBaseContext(TextScaleUtils.applyTextScale(newBase))
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

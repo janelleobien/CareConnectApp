@@ -22,10 +22,6 @@ import androidx.core.view.WindowInsetsCompat
 
 class CaregiverSignupActivity : AppCompatActivity() {
 
-    override fun attachBaseContext(newBase: android.content.Context) {
-        super.attachBaseContext(TextScaleUtils.applyTextScale(newBase))
-    }
-
     private var isPasswordVisible = false
     private var isConfirmPasswordVisible = false
     private var isImageUploaded = false
